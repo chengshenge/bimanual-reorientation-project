@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="An anonymous research project on learning bimanual object reorientation, with simulation rollouts and real-world robot demonstrations.">
+  <meta property="og:title" content="Learning Bimanual Object Reorientation">
+  <meta property="og:description" content="Simulation rollouts and real-world demonstrations. Anonymous research preview.">
+  <meta property="og:type" content="website">
+  <title>Learning Bimanual Object Reorientation</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="project-header">
+    <h1>Learning Bimanual<br>Object Reorientation</h1>
+    <p class="authors">Anonymous authors</p>
+    <p class="publication-status">Work in progress · December 2026</p>
+    <nav aria-label="Project sections">
+      <a href="#real-world">Real-world demonstrations</a>
+      <a href="#simulation">Simulation</a>
+      <a href="#overview">Overview</a>
+    </nav>
+  </header>
+  <main id="main">
+    <figure class="teaser">
+      <div class="video-frame">
+        <video controls playsinline muted preload="none" poster="assets/posters/hardware-reorientation.jpg" aria-label="Real-world box reorientation" aria-describedby="teaser-caption">
+          <source src="assets/videos/hardware-reorientation.mp4" type="video/mp4">
+          Your browser does not support HTML video.
+        </video>
+      </div>
+      <figcaption id="teaser-caption">A dual-arm robot supports and reorients a box using visual feedback.</figcaption>
+    </figure>
+    <section class="abstract-section" aria-labelledby="abstract-title">
+      <div class="text-width">
+        <h2 id="abstract-title">Abstract</h2>
+        <p>Reorienting an object with two arms requires coordinating motion while maintaining contact and support. This project studies learned policies for bimanual object manipulation, combining reinforcement learning in simulation, teacher–student policy distillation, and visual object-pose estimation for real-world execution. We show simulation rollouts with box, duck, and plate geometries, together with selected box-manipulation trials on a physical dual-arm robot. The demonstrations below illustrate the behavior of separately trained policies; they do not constitute an aggregate success-rate evaluation.</p>
+      </div>
+    </section>
+    <section class="content-section" id="real-world" aria-labelledby="real-world-title">
+      <h2 id="real-world-title">Real-world Demonstrations</h2>
+      <p class="section-description">Selected trials viewed from the robot’s head camera. All videos play at their original speed.</p>
+      <div class="video-grid hardware-grid">
+        <figure>
+          <h3>Box reorientation</h3>
+          <div class="video-frame">
+            <video controls playsinline muted preload="none" poster="assets/posters/hardware-reorientation.jpg" aria-label="Real-world trial: reorienting a box" aria-describedby="real-turn-caption">
+              <source src="assets/videos/hardware-reorientation.mp4" type="video/mp4">
+              Your browser does not support HTML video.
+            </video>
+          </div>
+          <figcaption id="real-turn-caption">Both arms support and turn the box.</figcaption>
+        </figure>
+        <figure>
+          <h3>Approach and hold</h3>
+          <div class="video-frame">
+            <video controls playsinline muted preload="none" poster="assets/posters/hardware-lift.jpg" aria-label="Real-world trial: approaching, holding, and returning a box" aria-describedby="real-hold-caption">
+              <source src="assets/videos/hardware-lift.mp4" type="video/mp4">
+              Your browser does not support HTML video.
+            </video>
+          </div>
+          <figcaption id="real-hold-caption">Establishing contact and returning the box to the table.</figcaption>
+        </figure>
+        <figure>
+          <h3>Visual feedback</h3>
+          <div class="video-frame">
+            <video controls playsinline muted preload="none" poster="assets/posters/hardware-tracking.jpg" aria-label="Real-world trial with object-pose visualization" aria-describedby="real-pose-caption">
+              <source src="assets/videos/hardware-tracking.mp4" type="video/mp4">
+              Your browser does not support HTML video.
+            </video>
+          </div>
+          <figcaption id="real-pose-caption">A separate trial with object-pose visualizations.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="content-section simulation-section" id="simulation" aria-labelledby="simulation-title">
+      <h2 id="simulation-title">Simulation Rollouts</h2>
+      <p class="section-description">Parallel trials in simulation. Each object uses a separately trained policy. Fullscreen playback is available in each player.</p>
+      <div class="experiment-group">
+        <h3 class="group-title">Box: Teacher and Student</h3>
+        <div class="video-grid">
+          <figure>
+            <div class="video-frame">
+              <video controls playsinline muted preload="none" poster="assets/posters/simulation-box-teacher.jpg" aria-label="Box teacher policy in 16 simulated environments" aria-describedby="teacher-caption">
+                <source src="assets/videos/simulation-box-teacher.mp4" type="video/mp4">
+                Your browser does not support HTML video.
+              </video>
+            </div>
+            <figcaption id="teacher-caption"><strong>Teacher policy.</strong> Box reorientation with simulator-state observations in 16 environments.</figcaption>
+          </figure>
+          <figure>
+            <div class="video-frame">
+              <video controls playsinline muted preload="none" poster="assets/posters/simulation-box-student.jpg" aria-label="Box student policy in 16 simulated environments" aria-describedby="student-caption">
+                <source src="assets/videos/simulation-box-student.mp4" type="video/mp4">
+                Your browser does not support HTML video.
+              </video>
+            </div>
+            <figcaption id="student-caption"><strong>Student policy.</strong> A separate recording of the distilled box policy in 16 environments.</figcaption>
+          </figure>
+        </div>
+        <p class="experiment-note">These recordings illustrate the two policy stages; they are not a matched quantitative comparison.</p>
+      </div>
+      <div class="experiment-group">
+        <h3 class="group-title">Duck Reorientation</h3>
+        <div class="video-grid">
+          <figure>
+            <div class="video-frame">
+              <video controls playsinline muted preload="none" poster="assets/posters/simulation-duck-grasp.jpg" aria-label="Duck teacher policy: grasp-start trials" aria-describedby="duck-grasp-caption">
+                <source src="assets/videos/simulation-duck-grasp.mp4" type="video/mp4">
+                Your browser does not support HTML video.
+              </video>
+            </div>
+            <figcaption id="duck-grasp-caption"><strong>Grasp starts.</strong> Teacher-policy trials with different target poses.</figcaption>
+          </figure>
+          <figure>
+            <div class="video-frame">
+              <video controls playsinline muted preload="none" poster="assets/posters/simulation-duck-table.jpg" aria-label="Duck teacher policy: tabletop-start trials" aria-describedby="duck-table-caption">
+                <source src="assets/videos/simulation-duck-table.mp4" type="video/mp4">
+                Your browser does not support HTML video.
+              </video>
+            </div>
+            <figcaption id="duck-table-caption"><strong>Tabletop starts.</strong> Lifting and reorienting a duck-shaped object.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="experiment-group">
+        <h3 class="group-title">Plate Reorientation</h3>
+        <div class="video-grid">
+          <figure>
+            <div class="video-frame">
+              <video controls playsinline muted preload="none" poster="assets/posters/simulation-plate-continuous.jpg" aria-label="Plate teacher policy: continuous rollouts with airborne and tabletop starts" aria-describedby="plate-continuous-caption">
+                <source src="assets/videos/simulation-plate-continuous.mp4" type="video/mp4">
+                Your browser does not support HTML video.
+              </video>
+            </div>
+            <figcaption id="plate-continuous-caption"><strong>Continuous rollouts.</strong> Close views of plate manipulation, including airborne and tabletop starts.</figcaption>
+          </figure>
+          <figure>
+            <div class="video-frame">
+              <video controls playsinline muted preload="none" poster="assets/posters/simulation-plate-table.jpg" aria-label="Plate teacher policy: tabletop-start trials" aria-describedby="plate-table-caption">
+                <source src="assets/videos/simulation-plate-table.mp4" type="video/mp4">
+                Your browser does not support HTML video.
+              </video>
+            </div>
+            <figcaption id="plate-table-caption"><strong>Tabletop starts.</strong> Parallel teacher-policy trials with a flat object.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <p class="experiment-note">The supplied simulation recordings are shown in full, including unsuccessful trials. Target-pose markers and diagnostic overlays are retained. Simulation policies and hardware trials are presented separately.</p>
+    </section>
+    <section class="content-section overview-section" id="overview" aria-labelledby="overview-title">
+      <div class="text-width">
+        <h2 id="overview-title">System Overview</h2>
+        <p><strong>Training.</strong> A teacher learns coordinated arm motion through reinforcement learning in simulation, with access to simulator state. Its behavior is then distilled into a recurrent student policy that uses observations available to the robot.</p>
+        <p><strong>Deployment.</strong> Visual perception estimates the object pose from camera observations. The control policy combines this estimate with joint feedback to update the two arms as the object moves.</p>
+        <p class="disclosure-note">This is a high-level overview of ongoing work. The manuscript, implementation, model weights, and detailed training configuration are not public.</p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>Anonymous research preview · Unpublished work</p>
+    <p>Please do not redistribute the media. For further discussion, contact the person who shared this page.</p>
+  </footer>
+</body>
+</html>

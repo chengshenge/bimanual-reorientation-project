@@ -1,6 +1,11 @@
-# Bimanual Reorientation — Research Preview
+# Non-Prehensile Bimanual Object Reorientation
 
 Anonymous static project website with selected simulation and physical robot videos.
+The project overview describes an RL-based real-to-sim-to-real pipeline on
+Dexmate 1U: goal-conditioned PPO, DAgger policy distillation, 3D Gaussian Splatting,
+and RGB-based 6D object-pose estimation for closed-loop control. The page includes
+a system diagram and a summary of the implementation scope.
+
 This qualitative preview does not include a manuscript, training implementation,
 model weights, detailed training recipe or aggregate real-world success rate.
 

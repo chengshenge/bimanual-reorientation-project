@@ -7,8 +7,9 @@ a:hover { text-decoration-thickness: 2px; }
 a:focus-visible, button:focus-visible { outline: 3px solid #126fae; outline-offset: 5px; }
 .skip-link { position: absolute; top: -70px; left: 16px; z-index: 5; padding: 8px 12px; background: #fff; }
 .skip-link:focus { top: 10px; }
-.project-header { max-width: 1000px; margin: 0 auto; padding: 55px 24px 31px; text-align: center; }
-h1 { margin: 0 0 21px; color: #303030; font-size: 48px; font-weight: 600; line-height: 1.16; letter-spacing: -1.4px; }
+.project-header { max-width: 1100px; margin: 0 auto; padding: 48px 24px 31px; text-align: center; }
+h1 { margin: 0 0 17px; color: #303030; font-size: 46px; font-weight: 600; line-height: 1.18; letter-spacing: -1.2px; }
+.project-subtitle { margin: 0 auto 19px; color: #484848; font-size: 22px; line-height: 1.4; }
 .authors { margin: 0; font-size: 20px; }
 .publication-status { margin: 4px 0 20px; color: #595959; font-size: 15px; }
 nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 27px; font-size: 16px; }
@@ -32,6 +33,9 @@ figcaption { margin-top: 11px; color: #505050; font-size: 15px; line-height: 1.5
 h2 { color: #363636; text-align: center; font-size: 30px; line-height: 1.25; font-weight: 600; margin: 0 0 24px; letter-spacing: -.35px; }
 p { margin: 0 0 18px; }
 .abstract-section p { margin: 0; }
+.project-facts { display: grid; grid-template-columns: 1.25fr .7fr 1.3fr; gap: 23px; margin: 27px 0 0; padding-top: 22px; border-top: 1px solid #d9d9d9; }
+.project-facts dt { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+.project-facts dd { margin: 0; font-size: 15px; line-height: 1.5; }
 .content-section { max-width: 1050px; margin: 0 auto; padding: 53px 24px 0; }
 .section-description { max-width: 790px; margin: -8px auto 28px; text-align: center; color: #595959; font-size: 16px; }
 .video-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
@@ -42,14 +46,35 @@ h3 { margin: 0 0 13px; font-size: 18px; line-height: 1.35; font-weight: 600; tex
 .experiment-group + .experiment-group { margin-top: 40px; }
 .experiment-group video { aspect-ratio: 16 / 10; }
 .experiment-note { font-size: 14px; line-height: 1.6; color: #595959; margin: 18px 0 0; }
-.overview-section { padding-bottom: 42px; }
+.overview-section { padding-bottom: 0; }
 .overview-section h2 { margin-bottom: 28px; }
+.framework-figure { margin-top: 29px; }
+.framework { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; list-style: none; margin: 0; padding: 26px 22px 21px; border: 1px solid #ccc; }
+.framework-stage { position: relative; min-width: 0; }
+.framework-stage:not(:last-child)::after { content: '→'; position: absolute; right: -26px; top: 133px; font-size: 22px; color: #606060; }
+.framework-stage h3 { margin-bottom: 19px; font-size: 18px; }
+.framework-node { display: flex; flex-direction: column; justify-content: center; min-height: 84px; margin: 0; padding: 12px 9px; border: 1px solid #9cabb9; color: #263b4d; background: #f4f7fa; text-align: center; font-size: 15px; font-weight: 600; line-height: 1.45; }
+.framework-node span { display: block; margin-top: 5px; color: #4e5963; font-size: 14px; font-weight: 400; }
+.framework-connector { margin: 7px 0 9px; min-height: 58px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 13px; line-height: 1.4; color: #595959; text-align: center; }
+.framework-connector span:first-child { font-size: 24px; line-height: 1.1; }
+.framework-detail { margin: 13px 0 0; text-align: center; font-size: 13px; line-height: 1.5; color: #595959; }
+.method-explanation { margin-top: 28px; }
+.method-explanation p:last-child { margin-bottom: 0; }
+.implementation-section { padding-bottom: 40px; }
+.implementation-list { margin: 27px 0 0; }
+.implementation-list > div { padding: 19px 0; border-top: 1px solid #dedede; }
+.implementation-list dt { font-weight: 600; margin-bottom: 7px; }
+.implementation-list dd { margin: 0; color: #505050; }
 .disclosure-note { font-size: 15px; color: #595959; margin-top: 24px; }
 footer { margin-top: 12px; border-top: 1px solid #e5e5e5; background: #fafafa; padding: 27px 24px 32px; text-align: center; color: #595959; font-size: 14px; }
 footer p { margin: 0 0 5px; }
 @media (max-width: 760px) {
   .project-header { padding-top: 37px; padding-bottom: 26px; }
   h1 { font-size: 38px; letter-spacing: -1px; }
+  .project-subtitle { font-size: 20px; }
+  .framework { grid-template-columns: 1fr; gap: 37px; max-width: 530px; margin: 0 auto; padding: 23px; }
+  .framework-stage:not(:last-child)::after { content: '↓'; top: auto; bottom: -34px; right: calc(50% - 8px); }
+  .framework-connector { min-height: 48px; }
   .hardware-grid { grid-template-columns: 1fr; max-width: 600px; margin: 0 auto; gap: 28px; }
   .hardware-grid h3 { font-size: 19px; }
   .teaser { margin-bottom: 32px; }
@@ -57,12 +82,16 @@ footer p { margin: 0 0 5px; }
 @media (max-width: 560px) {
   body { font-size: 16px; }
   .project-header { padding: 31px 18px 24px; }
-  h1 { font-size: 32px; line-height: 1.18; letter-spacing: -.7px; }
+  h1 { font-size: 30px; line-height: 1.2; letter-spacing: -.7px; }
+  .project-subtitle { font-size: 18px; margin-bottom: 18px; }
   .authors { font-size: 18px; }
   nav { column-gap: 18px; font-size: 15px; }
   .teaser { padding: 0 18px; }
   .teaser figcaption { font-size: 15px; }
   .abstract-section { padding: 30px 22px; }
+  .project-facts { grid-template-columns: 1fr; gap: 15px; margin-top: 23px; padding-top: 19px; }
+  .project-facts > div { display: grid; grid-template-columns: 88px 1fr; gap: 9px; }
+  .project-facts dt { padding-top: 1px; }
   .content-section { padding: 38px 18px 0; }
   h2 { font-size: 27px; margin-bottom: 23px; }
   .section-description { font-size: 15px; margin-bottom: 24px; }
@@ -70,8 +99,10 @@ footer p { margin: 0 0 5px; }
   .experiment-group { margin-top: 28px; }
   .group-title { font-size: 21px; margin-bottom: 18px; }
   .experiment-group + .experiment-group { margin-top: 33px; }
-  .overview-section { padding-bottom: 30px; }
+  .overview-section { padding-bottom: 0; }
   .overview-section .text-width { padding: 0 4px; }
+  .framework-figure figcaption { font-size: 14px; }
+  .implementation-section { padding-bottom: 30px; }
   footer { text-align: left; padding: 24px 22px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

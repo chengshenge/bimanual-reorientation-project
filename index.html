@@ -5,24 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
   <meta name="referrer" content="no-referrer">
-  <meta name="description" content="An anonymous research project on learning bimanual object reorientation, with simulation rollouts and real-world robot demonstrations.">
-  <meta property="og:title" content="Learning Bimanual Object Reorientation">
-  <meta property="og:description" content="Simulation rollouts and real-world demonstrations. Anonymous research preview.">
+  <meta name="description" content="A real-to-sim-to-real pipeline for non-prehensile 6-DoF object reorientation on Dexmate 1U, combining PPO, DAgger distillation, 3D Gaussian Splatting, and RGB-based pose estimation.">
+  <meta property="og:title" content="Non-Prehensile Bimanual Object Reorientation">
+  <meta property="og:description" content="Real-to-Sim-to-Real learning for 6-DoF manipulation. Simulation rollouts and real-world demonstrations on Dexmate 1U.">
   <meta property="og:type" content="website">
-  <title>Learning Bimanual Object Reorientation</title>
-  <link rel="stylesheet" href="styles.css">
+  <title>Non-Prehensile Bimanual Object Reorientation</title>
+  <link rel="stylesheet" href="styles.css?v=research-2">
   <script src="app.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="project-header">
-    <h1>Learning Bimanual<br>Object Reorientation</h1>
+    <h1>Non-Prehensile Bimanual<br>Object Reorientation</h1>
+    <p class="project-subtitle">Real-to-Sim-to-Real Learning for 6-DoF Manipulation</p>
     <p class="authors">Anonymous authors</p>
-    <p class="publication-status">Work in progress · December 2026</p>
+    <p class="publication-status">Ongoing research · Fall 2026–present</p>
     <nav aria-label="Project sections">
+      <a href="#overview">System overview</a>
       <a href="#real-world">Real-world demonstrations</a>
       <a href="#simulation">Simulation</a>
-      <a href="#overview">Overview</a>
+      <a href="#implementation">Implementation</a>
     </nav>
   </header>
   <main id="main">
@@ -33,17 +35,56 @@
           Your browser does not support HTML video.
         </video>
       </div>
-      <figcaption id="teaser-caption">A dual-arm robot supports and reorients a box using visual feedback.</figcaption>
+      <figcaption id="teaser-caption"><strong>Non-prehensile reorientation on Dexmate 1U.</strong> Both arms coordinate contact to support, lift, and turn a large box using estimated object states.</figcaption>
     </figure>
     <section class="abstract-section" aria-labelledby="abstract-title">
       <div class="text-width">
         <h2 id="abstract-title">Abstract</h2>
-        <p>Reorienting an object with two arms requires coordinating motion while maintaining contact and support. This project studies learned policies for bimanual object manipulation, combining reinforcement learning in simulation, teacher–student policy distillation, and visual object-pose estimation for real-world execution. We show simulation rollouts with box, duck, and plate geometries, together with selected box-manipulation trials on a physical dual-arm robot. The demonstrations below illustrate the behavior of separately trained policies; they do not constitute an aggregate success-rate evaluation.</p>
+        <p>Non-prehensile reorientation of large objects requires two arms to coordinate contact while controlling both object position and orientation. We develop an RL-based real-to-sim-to-real pipeline for this task on Dexmate 1U. A goal-conditioned PPO teacher learns with privileged state, diverse reset states, and curriculum learning. The teacher is distilled through DAgger into a student policy that uses estimated object states for 30 Hz closed-loop control. The visual stack integrates 3D Gaussian Splatting assets and an RGB-based 6D pose estimator to connect simulation with real-world perception. We demonstrate box reorientation on the physical robot and investigate additional object geometries in simulation. The videos below show selected trials with separately trained object policies.</p>
+        <dl class="project-facts">
+          <div><dt>Task</dt><dd>Non-prehensile 6-DoF reorientation</dd></div>
+          <div><dt>Platform</dt><dd>Dexmate 1U</dd></div>
+          <div><dt>Deployment</dt><dd>Vision-based, 30 Hz closed-loop control</dd></div>
+        </dl>
+      </div>
+    </section>
+    <section class="content-section overview-section" id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title">Real-to-Sim-to-Real Framework</h2>
+      <p class="section-description">From object assets and simulated interaction to a student policy driven by visual state estimates.</p>
+      <figure class="framework-figure">
+        <ol class="framework" aria-label="Three stages of the real-to-sim-to-real system">
+          <li class="framework-stage">
+            <h3>Real-to-Sim</h3>
+            <p class="framework-node">Real object<br><span>Geometry and appearance</span></p>
+            <p class="framework-connector"><span aria-hidden="true">↓</span><span>Asset preparation</span></p>
+            <p class="framework-node">Simulation assets<br><span>Physics and visual representation</span></p>
+            <p class="framework-detail">3D Gaussian Splatting for visual assets</p>
+          </li>
+          <li class="framework-stage">
+            <h3>Policy Learning</h3>
+            <p class="framework-node">Goal-conditioned PPO teacher<br><span>Privileged simulator state</span></p>
+            <p class="framework-connector"><span aria-hidden="true">↓</span><span>DAgger distillation</span></p>
+            <p class="framework-node">Student policy<br><span>Estimated object and robot states</span></p>
+            <p class="framework-detail">Reset-state bank and curriculum learning</p>
+          </li>
+          <li class="framework-stage">
+            <h3>Real-World Control</h3>
+            <p class="framework-node">RGB-based 6D pose estimator<br><span>Camera observations to object state</span></p>
+            <p class="framework-connector"><span aria-hidden="true">↓</span><span>Object state and joint feedback</span></p>
+            <p class="framework-node">Student policy on Dexmate 1U<br><span>Coordinated control of both arms</span></p>
+            <p class="framework-detail">30 Hz closed-loop policy control</p>
+          </li>
+        </ol>
+        <figcaption><strong>System overview.</strong> Privileged simulation state is used by the teacher during training. At deployment, the student uses estimated object states and robot feedback. This diagram summarizes the system components rather than their detailed training recipe.</figcaption>
+      </figure>
+      <div class="method-explanation text-width">
+        <p><strong>Contact coordination.</strong> The task relies on coordinated supporting and pushing contacts rather than a fixed grasp. Both arms must move the object while preserving enough support to continue the manipulation.</p>
+        <p><strong>Learning with privileged state.</strong> The teacher learns with direct access to simulator state. Distillation transfers that behavior to a policy designed for the estimated states and feedback available on the physical robot.</p>
       </div>
     </section>
     <section class="content-section" id="real-world" aria-labelledby="real-world-title">
       <h2 id="real-world-title">Real-world Demonstrations</h2>
-      <p class="section-description">Selected trials viewed from the robot’s head camera. All videos play at their original speed.</p>
+      <p class="section-description">Large-object manipulation on Dexmate 1U, viewed from the robot’s head camera. All videos play at their original speed.</p>
       <div class="video-grid hardware-grid">
         <figure>
           <h3>Box reorientation</h3>
@@ -53,7 +94,7 @@
               Your browser does not support HTML video.
             </video>
           </div>
-          <figcaption id="real-turn-caption">Both arms support and turn the box.</figcaption>
+          <figcaption id="real-turn-caption">Coordinating two-arm contact to change the box orientation while maintaining support.</figcaption>
         </figure>
         <figure>
           <h3>Approach and hold</h3>
@@ -63,7 +104,7 @@
               Your browser does not support HTML video.
             </video>
           </div>
-          <figcaption id="real-hold-caption">Establishing contact and returning the box to the table.</figcaption>
+          <figcaption id="real-hold-caption">Approaching the object, establishing supporting contacts, and returning it to the table.</figcaption>
         </figure>
         <figure>
           <h3>Visual feedback</h3>
@@ -73,13 +114,14 @@
               Your browser does not support HTML video.
             </video>
           </div>
-          <figcaption id="real-pose-caption">A separate trial with object-pose visualizations.</figcaption>
+          <figcaption id="real-pose-caption">Object-pose estimates visualized during a separate real-world manipulation trial.</figcaption>
         </figure>
       </div>
+      <p class="experiment-note">These excerpts illustrate physical robot behavior. They are not an aggregate success-rate evaluation.</p>
     </section>
     <section class="content-section simulation-section" id="simulation" aria-labelledby="simulation-title">
       <h2 id="simulation-title">Simulation Rollouts</h2>
-      <p class="section-description">Parallel trials in simulation. Each object uses a separately trained policy. Fullscreen playback is available in each player.</p>
+      <p class="section-description">Box teacher–student rollouts and extensions to duck and plate geometries. Each object uses a separately trained policy; cross-object policy generalization is not claimed.</p>
       <div class="experiment-group">
         <h3 class="group-title">Box: Teacher and Student</h3>
         <div class="video-grid">
@@ -90,7 +132,7 @@
                 Your browser does not support HTML video.
               </video>
             </div>
-            <figcaption id="teacher-caption"><strong>Teacher policy.</strong> Box reorientation with simulator-state observations in 16 environments.</figcaption>
+            <figcaption id="teacher-caption"><strong>PPO teacher.</strong> Goal-conditioned box reorientation with privileged simulator-state observations in 16 environments.</figcaption>
           </figure>
           <figure>
             <div class="video-frame">
@@ -99,7 +141,7 @@
                 Your browser does not support HTML video.
               </video>
             </div>
-            <figcaption id="student-caption"><strong>Student policy.</strong> A separate recording of the distilled box policy in 16 environments.</figcaption>
+            <figcaption id="student-caption"><strong>Distilled student.</strong> A separate recording of the box student policy in 16 environments.</figcaption>
           </figure>
         </div>
         <p class="experiment-note">These recordings illustrate the two policy stages; they are not a matched quantitative comparison.</p>
@@ -152,12 +194,17 @@
       </div>
       <p class="experiment-note">The supplied simulation recordings are shown in full, including unsuccessful trials. Target-pose markers and diagnostic overlays are retained. Simulation policies and hardware trials are presented separately.</p>
     </section>
-    <section class="content-section overview-section" id="overview" aria-labelledby="overview-title">
+    <section class="content-section implementation-section" id="implementation" aria-labelledby="implementation-title">
       <div class="text-width">
-        <h2 id="overview-title">System Overview</h2>
-        <p><strong>Training.</strong> A teacher learns coordinated arm motion through reinforcement learning in simulation, with access to simulator state. Its behavior is then distilled into a recurrent student policy that uses observations available to the robot.</p>
-        <p><strong>Deployment.</strong> Visual perception estimates the object pose from camera observations. The control policy combines this estimate with joint feedback to update the two arms as the object moves.</p>
-        <p class="disclosure-note">This is a high-level overview of ongoing work. The manuscript, implementation, model weights, and detailed training configuration are not public.</p>
+        <h2 id="implementation-title">Implementation and Research Scope</h2>
+        <p>The project spans environment construction, policy learning, visual perception, and integration on a physical dual-arm robot.</p>
+        <dl class="implementation-list">
+          <div><dt>Goal-conditioned reinforcement learning</dt><dd>A PPO teacher uses privileged state to learn 6-DoF reorientation. Reset-state generation and curriculum learning expose it to varied starting configurations and goals.</dd></div>
+          <div><dt>Teacher–student policy transfer</dt><dd>DAgger distillation trains a student for estimated object states and robot observations, connecting the privileged training setup to deployable closed-loop control.</dd></div>
+          <div><dt>Visual assets and object-state estimation</dt><dd>3D Gaussian Splatting and an RGB-based 6D pose estimator support the visual sim-to-real pipeline.</dd></div>
+          <div><dt>Hardware integration and geometry extensions</dt><dd>Real-world box trials integrate perception and 30 Hz policy control on Dexmate 1U. Additional simulation experiments study duck and plate geometries with dedicated policies.</dd></div>
+        </dl>
+        <p class="disclosure-note">Ongoing, unpublished research. This page shares the task, system structure, and selected demonstrations. The manuscript, source code, weights, reward design, and detailed training configuration are not public.</p>
       </div>
     </section>
   </main>
